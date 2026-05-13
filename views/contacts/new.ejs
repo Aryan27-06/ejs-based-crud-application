@@ -1,0 +1,28 @@
+<%- include('../partials/head', { title }) %>
+<%- include('../partials/navbar') %>
+
+<main class="page narrow">
+  <section class="page-header">
+    <div>
+      <p class="eyebrow">Create record</p>
+      <h1>New Contact</h1>
+    </div>
+  </section>
+
+  <% if (error) { %>
+    <div class="alert"><%= error %></div>
+  <% } %>
+
+  <section class="panel">
+    <%- include('_form', {
+      action: '/contacts',
+      method: 'POST',
+      form,
+      statusOptions,
+      cancelHref: '/contacts',
+      submitLabel: 'Create Contact'
+    }) %>
+  </section>
+</main>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,76 @@
+<%- include('../partials/head', { title }) %>
+<%- include('../partials/navbar') %>
+
+<main class="page">
+  <section class="page-header">
+    <div>
+      <p class="eyebrow">Protected dashboard</p>
+      <h1>Contacts</h1>
+    </div>
+    <a class="button button-primary" href="/contacts/new">New Contact</a>
+  </section>
+
+  <section class="stats-grid">
+    <% statusOptions.forEach((status) => { %>
+      <a class="stat-card" href="/contacts?status=<%= status %>">
+        <span><%= status %></span>
+        <strong><%= stats[status] || 0 %></strong>
+      </a>
+    <% }) %>
+  </section>
+
+  <form class="toolbar" action="/contacts" method="GET">
+    <input type="search" name="q" value="<%= searchQuery || '' %>" placeholder="Search name, email, or company">
+    <select name="status">
+      <option value="">All statuses</option>
+      <% statusOptions.forEach((status) => { %>
+        <option value="<%= status %>" <%= selectedStatus === status ? 'selected' : '' %>><%= status %></option>
+      <% }) %>
+    </select>
+    <button class="button button-secondary" type="submit">Filter</button>
+    <a class="button button-ghost" href="/contacts">Clear</a>
+  </form>
+
+  <% if (contacts.length === 0) { %>
+    <section class="empty-state">
+      <h2>No contacts found</h2>
+      <p class="muted">Create your first record to start managing customer data.</p>
+      <a class="button button-primary" href="/contacts/new">Add Contact</a>
+    </section>
+  <% } else { %>
+    <section class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Company</th>
+            <th>Status</th>
+            <th>Phone</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% contacts.forEach((contact) => { %>
+            <tr>
+              <td>
+                <a class="table-title" href="/contacts/<%= contact._id %>"><%= contact.name %></a>
+                <span class="table-subtitle"><%= contact.email %></span>
+              </td>
+              <td><%= contact.company || 'Not added' %></td>
+              <td><span class="badge badge-<%= contact.status %>"><%= contact.status %></span></td>
+              <td><%= contact.phone %></td>
+              <td class="row-actions">
+                <a class="button button-ghost" href="/contacts/<%= contact._id %>/edit">Edit</a>
+                <form action="/contacts/<%= contact._id %>?_method=DELETE" method="POST" data-confirm="Delete this contact?">
+                  <button class="button button-danger" type="submit">Delete</button>
+                </form>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </section>
+  <% } %>
+</main>
+
+<%- include('../partials/footer') %>

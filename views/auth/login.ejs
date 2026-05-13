@@ -1,0 +1,27 @@
+<%- include('../partials/head', { title }) %>
+<main class="auth-shell">
+  <section class="auth-panel">
+    <p class="eyebrow">Secure workspace</p>
+    <h1>Login</h1>
+    <p class="muted">Access your protected contact records and embedded activity notes.</p>
+
+    <% if (error) { %>
+      <div class="alert"><%= error %></div>
+    <% } %>
+
+    <form class="stack" action="/login" method="POST">
+      <label>
+        Email
+        <input type="email" name="email" value="<%= form.email || '' %>" autocomplete="email" required>
+      </label>
+      <label>
+        Password
+        <input type="password" name="password" autocomplete="current-password" required>
+      </label>
+      <button class="button button-primary button-full" type="submit">Login</button>
+    </form>
+
+    <p class="auth-switch">New here? <a href="/register">Create an account</a></p>
+  </section>
+</main>
+<%- include('../partials/footer') %>

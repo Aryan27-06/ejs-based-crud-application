@@ -1,0 +1,28 @@
+<%- include('../partials/head', { title }) %>
+<%- include('../partials/navbar') %>
+
+<main class="page narrow">
+  <section class="page-header">
+    <div>
+      <p class="eyebrow">Update record</p>
+      <h1>Edit Contact</h1>
+    </div>
+  </section>
+
+  <% if (error) { %>
+    <div class="alert"><%= error %></div>
+  <% } %>
+
+  <section class="panel">
+    <%- include('_form', {
+      action: `/contacts/${contact._id}`,
+      method: 'PUT',
+      form,
+      statusOptions,
+      cancelHref: `/contacts/${contact._id}`,
+      submitLabel: 'Save Changes'
+    }) %>
+  </section>
+</main>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,63 @@
+<%- include('../partials/head', { title }) %>
+<%- include('../partials/navbar') %>
+
+<main class="page">
+  <section class="page-header">
+    <div>
+      <p class="eyebrow">Contact detail</p>
+      <h1><%= contact.name %></h1>
+      <p class="muted"><%= contact.email %></p>
+    </div>
+    <div class="actions-inline">
+      <a class="button button-ghost" href="/contacts">Back</a>
+      <a class="button button-primary" href="/contacts/<%= contact._id %>/edit">Edit</a>
+    </div>
+  </section>
+
+  <section class="detail-grid">
+    <article class="panel">
+      <h2>Profile</h2>
+      <dl class="details">
+        <dt>Status</dt>
+        <dd><span class="badge badge-<%= contact.status %>"><%= contact.status %></span></dd>
+        <dt>Phone</dt>
+        <dd><%= contact.phone %></dd>
+        <dt>Company</dt>
+        <dd><%= contact.company || 'Not added' %></dd>
+        <dt>Location</dt>
+        <dd><%= [contact.address?.city, contact.address?.country].filter(Boolean).join(', ') || 'Not added' %></dd>
+      </dl>
+    </article>
+
+    <article class="panel">
+      <h2>Embedded Notes</h2>
+      <% if (error) { %>
+        <div class="alert"><%= error %></div>
+      <% } %>
+      <form class="note-form" action="/contacts/<%= contact._id %>/notes" method="POST">
+        <textarea name="body" maxlength="500" placeholder="Add a follow-up note" required></textarea>
+        <button class="button button-secondary" type="submit">Add Note</button>
+      </form>
+
+      <% if (contact.notes.length === 0) { %>
+        <p class="muted">No notes yet.</p>
+      <% } else { %>
+        <ul class="notes-list">
+          <% [...contact.notes].reverse().forEach((note) => { %>
+            <li>
+              <p><%= note.body %></p>
+              <div class="note-meta">
+                <span><%= note.createdAt.toLocaleDateString() %></span>
+                <form action="/contacts/<%= contact._id %>/notes/<%= note._id %>?_method=DELETE" method="POST" data-confirm="Delete this note?">
+                  <button class="link-button" type="submit">Delete</button>
+                </form>
+              </div>
+            </li>
+          <% }) %>
+        </ul>
+      <% } %>
+    </article>
+  </section>
+</main>
+
+<%- include('../partials/footer') %>

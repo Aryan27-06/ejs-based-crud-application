@@ -1,0 +1,49 @@
+<form class="form-grid" action="<%= action %>" method="POST">
+  <% if (method && method !== 'POST') { %>
+    <input type="hidden" name="_method" value="<%= method %>">
+  <% } %>
+
+  <label>
+    Full name
+    <input type="text" name="name" value="<%= form.name || '' %>" maxlength="100" required>
+  </label>
+
+  <label>
+    Email
+    <input type="email" name="email" value="<%= form.email || '' %>" maxlength="120" required>
+  </label>
+
+  <label>
+    Phone
+    <input type="text" name="phone" value="<%= form.phone || '' %>" maxlength="30" required>
+  </label>
+
+  <label>
+    Company
+    <input type="text" name="company" value="<%= form.company || '' %>" maxlength="100">
+  </label>
+
+  <label>
+    Status
+    <select name="status">
+      <% statusOptions.forEach((option) => { %>
+        <option value="<%= option %>" <%= form.status === option ? 'selected' : '' %>><%= option %></option>
+      <% }) %>
+    </select>
+  </label>
+
+  <label>
+    City
+    <input type="text" name="city" value="<%= form.city || '' %>" maxlength="80">
+  </label>
+
+  <label>
+    Country
+    <input type="text" name="country" value="<%= form.country || '' %>" maxlength="80">
+  </label>
+
+  <div class="form-actions">
+    <a class="button button-ghost" href="<%= cancelHref %>">Cancel</a>
+    <button class="button button-primary" type="submit"><%= submitLabel %></button>
+  </div>
+</form>

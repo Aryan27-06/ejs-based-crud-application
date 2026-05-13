@@ -1,0 +1,31 @@
+<%- include('../partials/head', { title }) %>
+<main class="auth-shell">
+  <section class="auth-panel">
+    <p class="eyebrow">Full-stack CRUD</p>
+    <h1>Create account</h1>
+    <p class="muted">Your contacts stay isolated through user-referenced ownership.</p>
+
+    <% if (error) { %>
+      <div class="alert"><%= error %></div>
+    <% } %>
+
+    <form class="stack" action="/register" method="POST">
+      <label>
+        Name
+        <input type="text" name="name" value="<%= form.name || '' %>" autocomplete="name" required>
+      </label>
+      <label>
+        Email
+        <input type="email" name="email" value="<%= form.email || '' %>" autocomplete="email" required>
+      </label>
+      <label>
+        Password
+        <input type="password" name="password" autocomplete="new-password" minlength="8" required>
+      </label>
+      <button class="button button-primary button-full" type="submit">Register</button>
+    </form>
+
+    <p class="auth-switch">Already registered? <a href="/login">Login</a></p>
+  </section>
+</main>
+<%- include('../partials/footer') %>
